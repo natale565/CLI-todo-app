@@ -11,9 +11,9 @@ import (
 
 // task struct
 type Task struct {
-	Id int
-	Title string
-	Completed bool
+	ID int		`json:"id"`
+	Title string	`json:"title"`
+	Completed bool	`json:"completed"`
 }
 
 
@@ -53,15 +53,15 @@ func AddTask(tasks []Task) []Task{
 	maxID := 0
 
 	for _, task := range tasks{
-		if task.Id > maxID{
-			maxID = task.Id
+		if task.ID > maxID{
+			maxID = task.ID
 		}
 	}
 
 	nextId := maxID + 1
 
 	newTask := Task{
-		Id:        nextId,
+		ID:        nextId,
 		Title:     input,
 		Completed: false,
 	}
@@ -85,9 +85,9 @@ func ViewTasks(tasks []Task){
 
 	for _, task := range tasks {
 		if task.Completed {
-			fmt.Printf("%d. [X] %s\n",task.Id, task.Title)
+			fmt.Printf("%d. [X] %s\n",task.ID, task.Title)
 		} else {
-			fmt.Printf("%d. [ ] %s\n", task.Id, task.Title)
+			fmt.Printf("%d. [ ] %s\n", task.ID, task.Title)
 		}
 	}
 }
@@ -124,7 +124,7 @@ func CompleteTask(tasks []Task){
 	found := false
 
 	for i, task := range tasks{
-		if task.Id == taskChoice{
+		if task.ID == taskChoice{
 			tasks[i].Completed = true
 			found = true
 			break
@@ -167,7 +167,7 @@ func DeleteTask(tasks []Task) []Task{
 	found := false
 
 	for i, task := range tasks {
-		if task.Id == taskChoice {
+		if task.ID == taskChoice {
 			tasks = slices.Delete(tasks, i, i+1)
 			found = true
 			break
@@ -223,7 +223,7 @@ func main() {
 		case 5:
 			fmt.Println("Goodbye!")
 		default:
-			fmt.Println("InvalId menu option. Pick a number from 1 to 5")
+			fmt.Println("Invalid menu option. Pick a number from 1 to 5")
 		}
 
 	}
