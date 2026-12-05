@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"encoding/json"
 	"fmt"
 	"os"
 	"slices"
@@ -11,14 +12,21 @@ import (
 
 // task struct
 type Task struct {
-	ID int		`json:"id"`
-	Title string	`json:"title"`
-	Completed bool	`json:"completed"`
+	ID        int    `json:"id"`
+	Title     string `json:"title"`
+	Completed bool   `json:"completed"`
 }
 
+func SaveTasks(tasks []Task) error {
+	jsonData, err := json.Marshal(tasks)
+	if err != nil {
+		return err
+	}
+	return os.WriteFile("savedTasks.json", jsonData, 0644)
+}
 
 // function DisplayMenu
-func DisplayMenu(){
+func DisplayMenu() {
 	fmt.Println("Task Manager")
 	fmt.Println()
 
@@ -30,15 +38,13 @@ func DisplayMenu(){
 	fmt.Println()
 }
 
-
 // function AddTask(tasks []Task)
-func AddTask(tasks []Task) []Task{
+func AddTask(tasks []Task) []Task {
 	reader := bufio.NewReader(os.Stdin)
 	fmt.Print("Enter Your Task Title: ")
-	
 
 	input, err := reader.ReadString('\n')
-	if err != nil{
+	if err != nil {
 		fmt.Println("An error occurred:", err)
 		return tasks
 	}
@@ -52,8 +58,8 @@ func AddTask(tasks []Task) []Task{
 
 	maxID := 0
 
-	for _, task := range tasks{
-		if task.ID > maxID{
+	for _, task := range tasks {
+		if task.ID > maxID {
 			maxID = task.ID
 		}
 	}
@@ -73,34 +79,30 @@ func AddTask(tasks []Task) []Task{
 
 }
 
-
 // function ViewTasks(tasks []Task)
-func ViewTasks(tasks []Task){
+func ViewTasks(tasks []Task) {
 
 	if len(tasks) == 0 {
 		fmt.Println("No tasks found.")
 		return
 	}
 
-
 	for _, task := range tasks {
 		if task.Completed {
-			fmt.Printf("%d. [X] %s\n",task.ID, task.Title)
+			fmt.Printf("%d. [X] %s\n", task.ID, task.Title)
 		} else {
 			fmt.Printf("%d. [ ] %s\n", task.ID, task.Title)
 		}
 	}
 }
 
-
 // function CompleteTask(tasks []Task)
-func CompleteTask(tasks []Task){
+func CompleteTask(tasks []Task) {
 
 	if len(tasks) == 0 {
 		fmt.Println("No tasks found.")
 		return
 	}
-
 
 	ViewTasks(tasks)
 
@@ -112,9 +114,9 @@ func CompleteTask(tasks []Task){
 		fmt.Println("Error occurred.")
 		return
 	}
-	
+
 	input = strings.TrimSpace(input)
-	
+
 	taskChoice, err := strconv.Atoi(input)
 	if err != nil {
 		fmt.Println("No task ID found")
@@ -123,8 +125,8 @@ func CompleteTask(tasks []Task){
 
 	found := false
 
-	for i, task := range tasks{
-		if task.ID == taskChoice{
+	for i, task := range tasks {
+		if task.ID == taskChoice {
 			tasks[i].Completed = true
 			found = true
 			break
@@ -133,12 +135,11 @@ func CompleteTask(tasks []Task){
 	}
 	if !found {
 		fmt.Println("Task not found")
+	}
 }
-}
-
 
 // function DeleteTask(task []Task)
-func DeleteTask(tasks []Task) []Task{
+func DeleteTask(tasks []Task) []Task {
 
 	if len(tasks) == 0 {
 		fmt.Println("No tasks found.")
@@ -146,7 +147,7 @@ func DeleteTask(tasks []Task) []Task{
 	}
 
 	ViewTasks(tasks)
-	
+
 	reader := bufio.NewReader(os.Stdin)
 	fmt.Println("Choose a task ID to delete.")
 
@@ -173,16 +174,15 @@ func DeleteTask(tasks []Task) []Task{
 			break
 
 		}
-		
+
 	}
 	if !found {
 		fmt.Println("Task not found")
 	}
 
-	return  tasks 
+	return tasks
 
 }
-
 
 func main() {
 
@@ -193,7 +193,6 @@ func main() {
 	for menuChoice != 5 {
 
 		DisplayMenu()
-
 
 		fmt.Print("Enter your choice: ")
 
@@ -227,10 +226,5 @@ func main() {
 		}
 
 	}
-	
+
 }
-
-
-
-
-
