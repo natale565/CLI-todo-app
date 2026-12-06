@@ -25,6 +25,19 @@ func SaveTasks(tasks []Task) error {
 	return os.WriteFile("savedTasks.json", jsonData, 0644)
 }
 
+func LoadTasks() ([]Task, error) {
+	jsonData, err := os.ReadFile("savedTasks.json")
+		if err != nil {
+			return nil, err
+		}
+	loadedTasks := []Task{}
+	
+	if err := json.Unmarshal(jsonData, &loadedTasks); err != nil {
+		return nil, err
+	}
+	return loadedTasks, nil
+}
+
 // function DisplayMenu
 func DisplayMenu() {
 	fmt.Println("Task Manager")
